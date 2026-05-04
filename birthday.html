@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday! 🎂</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --pink: #FF6B9D;
+      --yellow: #FFD93D;
+      --mint: #6BCB77;
+      --lavender: #C77DFF;
+      --cream: #FFF9F5;
+      --text: #2D3436;
+      --muted: #636e72;
+    }
+    body { font-family: 'Nunito', sans-serif; background: var(--cream); color: var(--text); overflow-x: hidden; }
+
+    /* CONFETTI */
+    .confetti-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 100; }
+    .confetti-piece { position: absolute; animation: confetti-fall linear forwards; }
+    @keyframes confetti-fall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 2rem; position: relative;
+      background: linear-gradient(135deg, #FFF9F5 0%, #FFE8F4 50%, #FFF3E0 100%);
+    }
+    .hero-stars { position: absolute; inset: 0; pointer-events: none; }
+    .star { position: absolute; animation: twinkle 2s ease-in-out infinite; }
+    @keyframes twinkle {
+      0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.7; }
+      50% { transform: scale(1.2) rotate(15deg); opacity: 1; }
+    }
+    .hero-badge {
+      display: inline-block; background: var(--yellow); color: #7a5c00;
+      font-family: 'Fredoka', sans-serif; font-size: 1rem; font-weight: 600;
+      padding: 0.4rem 1.4rem; border-radius: 100px; margin-bottom: 1.2rem;
+      animation: bounceIn 0.8s ease-out both;
+    }
+    .hero h1 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(3rem, 10vw, 6rem); font-weight: 700;
+      color: var(--pink); line-height: 1.1;
+      animation: bounceIn 0.8s ease-out 0.1s both;
+    }
+    .hero-sub {
+      font-size: clamp(1rem, 3vw, 1.4rem); color: var(--muted); margin-top: 1rem;
+      font-weight: 600; animation: bounceIn 0.8s ease-out 0.2s both;
+    }
+    .cake-wrap { margin: 2rem 0; animation: float 3s ease-in-out infinite, bounceIn 0.8s ease-out 0.3s both; }
+    .cake-svg { width: 140px; filter: drop-shadow(0 8px 20px rgba(255,107,157,0.3)); }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+    @keyframes bounceIn {
+      0% { transform: scale(0.8) translateY(20px); opacity: 0; }
+      60% { transform: scale(1.05) translateY(-5px); opacity: 1; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    .scroll-hint {
+      position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      color: var(--muted); font-size: 0.85rem; font-weight: 600;
+      animation: nudge 2s ease-in-out infinite;
+    }
+    @keyframes nudge { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(6px)} }
+
+    /* FACTS */
+    .section { padding: 5rem 2rem; max-width: 1100px; margin: 0 auto; }
+    .section-title { font-family: 'Fredoka', sans-serif; font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 700; text-align: center; margin-bottom: 0.4rem; }
+    .section-title span { color: var(--pink); }
+    .section-sub { text-align: center; color: var(--muted); font-size: 1rem; margin-bottom: 3rem; }
+    .facts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+    .fact-card { perspective: 1000px; height: 200px; cursor: pointer; }
+    .fact-card-inner { position: relative; width: 100%; height: 100%; transition: transform 0.6s cubic-bezier(0.23,1,0.32,1); transform-style: preserve-3d; }
+    .fact-card:hover .fact-card-inner,
+    .fact-card.flipped .fact-card-inner { transform: rotateY(180deg); }
+    .fact-front, .fact-back {
+      position: absolute; width: 100%; height: 100%;
+      backface-visibility: hidden; border-radius: 20px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 1.5rem; text-align: center;
+    }
+    .fact-front { background: white; border: 2px solid rgba(255,107,157,0.15); box-shadow: 0 4px 20px rgba(255,107,157,0.08); }
+    .fact-front .emoji { font-size: 2.5rem; margin-bottom: 0.8rem; }
+    .fact-front h3 { font-family: 'Fredoka', sans-serif; font-size: 1.1rem; font-weight: 600; color: var(--text); line-height: 1.35; }
+    .fact-front .hint { font-size: 0.75rem; color: var(--muted); margin-top: 0.5rem; }
+    .fact-back { transform: rotateY(180deg); color: white; font-size: 0.95rem; font-weight: 600; line-height: 1.55; }
+    .fact-card:nth-child(1) .fact-back { background: linear-gradient(135deg,#FF6B9D,#FF8E53); }
+    .fact-card:nth-child(2) .fact-back { background: linear-gradient(135deg,#C77DFF,#9B59B6); }
+    .fact-card:nth-child(3) .fact-back { background: linear-gradient(135deg,#6BCB77,#3DB856); }
+    .fact-card:nth-child(4) .fact-back { background: linear-gradient(135deg,#FFD93D,#FF8C00); }
+    .fact-card:nth-child(5) .fact-back { background: linear-gradient(135deg,#4CC9F0,#4361EE); }
+    .fact-card:nth-child(6) .fact-back { background: linear-gradient(135deg,#F72585,#B5179E); }
+
+    /* THINKING BUTTON */
+    .thinking-section { padding: 5rem 2rem 7rem; text-align: center; background: linear-gradient(180deg, var(--cream) 0%, #FFE8F4 100%); }
+    .counter-text { font-family: 'Fredoka', sans-serif; font-size: 1.2rem; color: var(--muted); margin-bottom: 0.2rem; }
+    .counter-text strong { font-size: 2rem; color: var(--pink); }
+    .heart-btn {
+      position: relative; display: inline-flex; align-items: center; justify-content: center;
+      flex-direction: column; width: 180px; height: 180px; border-radius: 50%;
+      border: none; background: var(--pink); color: white; cursor: pointer;
+      font-family: 'Fredoka', sans-serif; font-size: 1.1rem; font-weight: 600;
+      animation: pulse-btn 2s ease-in-out infinite;
+      transition: transform 0.1s ease;
+      margin: 2rem 0;
+    }
+    .heart-btn:active { transform: scale(0.92); }
+    .heart-btn .btn-heart { font-size: 3.5rem; line-height: 1; margin-bottom: 4px; }
+    @keyframes pulse-btn {
+      0%,100% { box-shadow: 0 0 0 0 rgba(255,107,157,0.45); }
+      50% { box-shadow: 0 0 0 22px rgba(255,107,157,0); }
+    }
+    .floating-heart { position: absolute; pointer-events: none; animation: floatUp 1.2s ease-out forwards; z-index: 10; }
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-130px) translateX(var(--drift)) scale(0.4); opacity: 0; }
+    }
+    .thinking-msg { font-family: 'Fredoka', sans-serif; font-size: 1.3rem; color: var(--pink); font-weight: 600; min-height: 2rem; }
+    @keyframes popIn { 0%{transform:scale(0.8);opacity:0} 60%{transform:scale(1.1)} 100%{transform:scale(1);opacity:1} }
+
+    /* FOOTER */
+    .footer { text-align: center; padding: 3rem 2rem; font-family: 'Fredoka', sans-serif; background: white; }
+    .footer p { color: var(--muted); line-height: 1.8; }
+    .footer .hearts-row { font-size: 1.8rem; margin-bottom: 0.4rem; }
+  </style>
+</head>
+<body>
+
+<div class="confetti-container" id="confetti"></div>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-stars" id="stars"></div>
+
+  <div class="hero-badge">🎉 Today is a very special day!</div>
+
+  <h1>Happy Birthday, Nghi! 🎂</h1>
+
+  <!-- ✏️ CUSTOMIZE: Change this message -->
+  <p class="hero-sub">This little website was made just for you, with a whole lot of love 💕</p>
+
+  <div class="cake-wrap">
+    <svg class="cake-svg" viewBox="0 0 140 155" xmlns="http://www.w3.org/2000/svg">
+      <!-- Flames -->
+      <ellipse cx="45" cy="22" rx="5" ry="8" fill="#FFD93D">
+        <animate attributeName="ry" values="8;10;8" dur="0.8s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse cx="70" cy="15" rx="5" ry="9" fill="#FF8C00">
+        <animate attributeName="ry" values="9;11;9" dur="0.7s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse cx="95" cy="22" rx="5" ry="8" fill="#FFD93D">
+        <animate attributeName="ry" values="8;10;8" dur="0.9s" repeatCount="indefinite"/>
+      </ellipse>
+      <!-- Candles -->
+      <rect x="42" y="28" width="6" height="18" rx="3" fill="#C77DFF"/>
+      <rect x="67" y="22" width="6" height="20" rx="3" fill="#FF6B9D"/>
+      <rect x="92" y="28" width="6" height="18" rx="3" fill="#6BCB77"/>
+      <!-- Top layer -->
+      <ellipse cx="70" cy="46" rx="45" ry="10" fill="#FF6B9D"/>
+      <rect x="25" y="46" width="90" height="30" fill="#FF6B9D"/>
+      <path d="M25 46 Q30 60 35 46 Q40 60 45 46 Q50 60 55 46 Q60 60 65 46 Q70 60 75 46 Q80 60 85 46 Q90 60 95 46 Q100 60 105 46 Q110 60 115 46" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"/>
+      <!-- Middle layer -->
+      <ellipse cx="70" cy="76" rx="55" ry="12" fill="#FFD93D"/>
+      <rect x="15" y="76" width="110" height="34" fill="#FFD93D"/>
+      <circle cx="40" cy="93" r="4" fill="#FF6B9D"/>
+      <circle cx="60" cy="88" r="4" fill="#FF6B9D"/>
+      <circle cx="80" cy="93" r="4" fill="#FF6B9D"/>
+      <circle cx="100" cy="88" r="4" fill="#FF6B9D"/>
+      <!-- Bottom layer -->
+      <ellipse cx="70" cy="110" rx="65" ry="13" fill="#6BCB77"/>
+      <rect x="5" y="110" width="130" height="35" fill="#6BCB77"/>
+      <rect x="20" y="121" width="10" height="4" rx="2" fill="#FF6B9D" transform="rotate(30 25 123)"/>
+      <rect x="48" y="126" width="10" height="4" rx="2" fill="#FFD93D" transform="rotate(-20 53 128)"/>
+      <rect x="73" y="119" width="10" height="4" rx="2" fill="#C77DFF" transform="rotate(15 78 121)"/>
+      <rect x="95" y="125" width="10" height="4" rx="2" fill="#FF8C00" transform="rotate(-35 100 127)"/>
+      <rect x="112" y="120" width="8" height="4" rx="2" fill="#4CC9F0" transform="rotate(20 116 122)"/>
+      <!-- Plate -->
+      <ellipse cx="70" cy="145" rx="68" ry="8" fill="#E0E0E0"/>
+    </svg>
+  </div>
+
+  <div class="scroll-hint">
+    <span>scroll for more!</span>
+    <span>↓</span>
+  </div>
+</section>
+
+<!-- ===== FUN FACTS ===== -->
+<!-- ✏️ CUSTOMIZE: Edit the fun facts below! Change the emoji, title, and back-side message for each card. -->
+<section class="section">
+  <h2 class="section-title">Fun Facts About <span>Nghi</span> ✨</h2>
+  <p class="section-sub">hover each card (or tap on mobile!) to flip it over 💕</p>
+
+  <div class="facts-grid">
+
+    <div class="fact-card" onclick="this.classList.toggle('flipped')">
+      <div class="fact-card-inner">
+        <div class="fact-front">
+          <div class="emoji">😂</div>
+          <h3>She has the most contagious laugh in the world</h3>
+          <p class="hint">flip to see more →</p>
+        </div>
+        <div class="fact-back">
+          <p>Seriously, when you laugh, everyone around you can't help but smile. It's pure magic. ✨</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="fact-card" onclick="this.classList.toggle('flipped')">
+      <div class="fact-card-inner">
+        <div class="fact-front">
+          <div class="emoji">💡</div>
+          <h3>She's secretly a genius at everything she tries</h3>
+          <p class="hint">flip to see more →</p>
+        </div>
+        <div class="fact-back">
+          <p>Pick up something new? Crushing it within a week. It's honestly a little unfair how talented you are. 🌟</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="fact-card" onclick="this.classList.toggle('flipped')">
+      <div class="fact-card-inner">
+        <div class="fact-front">
+          <div class="emoji">🌻</div>
+          <h3>She makes every room brighter just by walking in</h3>
+          <p class="hint">flip to see more →</p>
+        </div>
+        <div class="fact-back">
+          <p>Not even an exaggeration. The whole vibe shifts the moment you arrive. You're basically human sunshine. ☀️</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="fact-card" onclick="this.classList.toggle('flipped')">
+      <div class="fact-card-inner">
+        <div class="fact-front">
+          <div class="emoji">🧠</div>
+          <h3>She remembers little details no one else would notice</h3>
+          <p class="hint">flip to see more →</p>
+        </div>
+        <div class="fact-back">
+          <p>You notice everything - and it means the world to the people around you. That's a rare superpower. 💫</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="fact-card" onclick="this.classList.toggle('flipped')">
+      <div class="fact-card-inner">
+        <div class="fact-front">
+          <div class="emoji">🎨</div>
+          <h3>She has impeccable taste in literally everything</h3>
+          <p class="hint">flip to see more →</p>
+        </div>
+        <div class="fact-back">
+          <p>Food, music, movies, aesthetics - your taste is always spot on. Everyone should run their decisions by you first. 👑</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="fact-card" onclick="this.classList.toggle('flipped')">
+      <div class="fact-card-inner">
+        <div class="fact-front">
+          <div class="emoji">💖</div>
+          <h3>She makes every single day better just by being in it</h3>
+          <p class="hint">flip to see more →</p>
+        </div>
+        <div class="fact-back">
+          <p>A day with you is always the best kind of day. That's just science at this point. 🔬💕</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== THINKING OF YOU ===== -->
+<section class="thinking-section">
+  <h2 class="section-title">The Button 💝</h2>
+
+  <!-- ✏️ CUSTOMIZE: Change this label to whatever you want! -->
+  <p class="section-sub">Press it every time he's thinking of you...</p>
+
+  <div class="counter-text">You've been thought of <strong id="count">0</strong> times</div>
+
+  <div style="display:flex;flex-direction:column;align-items:center;position:relative;">
+    <button class="heart-btn" id="heartBtn" onclick="pressHeart(this)">
+      <span class="btn-heart">💗</span>
+      <span>I'm thinking<br>of you!</span>
+    </button>
+  </div>
+
+  <div class="thinking-msg" id="msg"></div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<!-- ✏️ CUSTOMIZE: Change the sign-off message below -->
+<footer class="footer">
+  <div class="hearts-row">💕 💗 💕</div>
+  <p>Made with love, just for you.</p>
+  <p style="font-size:0.9rem;">Happy Birthday! Here's to another amazing year 🥂</p>
+</footer>
+
+<script>
+  // CONFETTI
+  const cc = document.getElementById('confetti');
+  const cc_colors = ['#FF6B9D','#FFD93D','#6BCB77','#C77DFF','#4CC9F0','#FF8E53'];
+  const cc_shapes = ['●','■','▲','★','◆'];
+  function spawnConfetti() {
+    for (let i = 0; i < 90; i++) {
+      const p = document.createElement('div');
+      p.className = 'confetti-piece';
+      p.style.cssText = `left:${Math.random()*100}vw;top:-20px;color:${cc_colors[Math.random()*cc_colors.length|0]};font-size:${8+Math.random()*10}px;animation-duration:${2+Math.random()*3}s;animation-delay:${Math.random()*4}s`;
+      p.textContent = cc_shapes[Math.random()*cc_shapes.length|0];
+      cc.appendChild(p);
+      p.addEventListener('animationend', () => p.remove());
+    }
+  }
+  spawnConfetti();
+  setTimeout(spawnConfetti, 4000);
+
+  // HERO STARS
+  const sc = document.getElementById('stars');
+  const starIcons = ['✨','⭐','🌟','💫'];
+  for (let i = 0; i < 14; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    s.textContent = starIcons[Math.random()*starIcons.length|0];
+    s.style.cssText = `left:${5+Math.random()*90}%;top:${5+Math.random()*80}%;font-size:${1+Math.random()}rem;animation-delay:${Math.random()*2}s;animation-duration:${1.5+Math.random()*1.5}s`;
+    sc.appendChild(s);
+  }
+
+  // THINKING BUTTON
+  let count = parseInt(localStorage.getItem('thinkCount') || '0');
+  const countEl = document.getElementById('count');
+  const msgEl = document.getElementById('msg');
+  countEl.textContent = count;
+
+  const messages = [
+    "She knows! 💕","Sending love right now! 💌","She can feel it! 🥰",
+    "Heart delivered! 💝","She's blushing! 😊💗","Love received! ✨",
+    "Aww! She loves you too! 💞","That one reached her heart! 💖",
+    "She felt that! 🌸","Straight to her heart! 🎯💕"
+  ];
+
+  function pressHeart(btn) {
+    count++;
+    localStorage.setItem('thinkCount', count);
+    countEl.textContent = count;
+    msgEl.textContent = messages[Math.random()*messages.length|0];
+    msgEl.style.animation = 'none';
+    void msgEl.offsetWidth;
+    msgEl.style.animation = 'popIn 0.4s ease-out forwards';
+
+    const emojis = ['💕','💗','💖','💝','💓','🌸','✨','🥰'];
+    for (let i = 0; i < 10; i++) {
+      const h = document.createElement('div');
+      h.className = 'floating-heart';
+      h.textContent = emojis[Math.random()*emojis.length|0];
+      const drift = (Math.random()-0.5)*100;
+      h.style.setProperty('--drift', drift+'px');
+      h.style.cssText += `left:${20+Math.random()*60}%;bottom:20px;animation-delay:${Math.random()*0.3}s;font-size:${1+Math.random()}rem`;
+      btn.parentElement.appendChild(h);
+      h.addEventListener('animationend', () => h.remove());
+    }
+  }
+</script>
+</body>
+</html>
